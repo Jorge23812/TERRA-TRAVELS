@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRA — Travel rooted in place</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F1E7D4;
+  --paper-dark:#E5D8BD;
+  --ink:#211C16;
+  --cochinilla:#9C2B2B;
+  --cochinilla-dark:#7A2020;
+  --cempasuchil:#D89B3C;
+  --anil:#2B3D45;
+  --white:#FBF7EE;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Work Sans',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:400;
+}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;}
+a{text-decoration:none;color:inherit;}
+.mono{font-family:'Space Mono',monospace;}
+ul{list-style:none;}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.035;
+  background-image:radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size:3px 3px;
+}
+
+header{
+  position:fixed;top:0;left:0;width:100%;
+  padding:24px 8%;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:50;
+  background:rgba(33,28,22,.6);
+  backdrop-filter:blur(10px);
+}
+.logo{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:26px;
+  letter-spacing:1px;
+  color:var(--white);
+}
+.logo span{color:var(--cempasuchil);font-style:normal;}
+nav{display:flex;gap:26px;}
+nav a{
+  color:var(--white);
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  opacity:.85;
+  transition:.25s;
+}
+nav a:hover{opacity:1;color:var(--cempasuchil);}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-end;
+  background:
+    linear-gradient(180deg, rgba(20,16,12,.25) 0%, rgba(20,16,12,.78) 100%),
+    url("https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1800&q=80");
+  background-size:cover;
+  background-position:center;
+  padding:14% 8% 8%;
+}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;
+  color:var(--cempasuchil);
+  letter-spacing:3px;
+  font-size:12px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(40px,8vw,92px);
+  line-height:.97;
+  color:var(--white);
+  max-width:850px;
+  font-style:italic;
+  font-weight:500;
+}
+.hero h1 b{font-style:normal;font-weight:600;color:var(--cempasuchil);}
+.hero-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:30px;
+  margin-top:40px;
+}
+.hero p{
+  color:var(--white);
+  max-width:420px;
+  line-height:1.7;
+  font-size:16px;
+  opacity:.9;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 30px;
+  background:var(--cochinilla);
+  color:var(--white);
+  border-radius:2px;
+  font-size:14px;
+  letter-spacing:.5px;
+  transition:.3s;
+  border:1px solid var(--cochinilla);
+}
+.btn:hover{background:var(--cochinilla-dark);transform:translateY(-2px);}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.5);}
+.btn.ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08);}
+
+section{padding:120px 8%;position:relative;}
+
+.kicker{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--cochinilla);
+  margin-bottom:18px;
+}
+.section-title{
+  font-size:clamp(32px,5vw,52px);
+  max-width:620px;
+  margin-bottom:24px;
+}
+.section-sub{
+  max-width:560px;
+  line-height:1.8;
+  color:#4a443a;
+  margin-bottom:60px;
+  font-size:16px;
+}
+
+/* ABOUT — ingredient list */
+.ingredients{border-top:1px solid rgba(33,28,22,.2);}
+.ingredient-row{
+  display:grid;
+  grid-template-columns:60px 1fr 1.4fr;
+  gap:30px;
+  align-items:start;
+  padding:34px 0;
+  border-bottom:1px solid rgba(33,28,22,.2);
+}
+.ingredient-row .num{font-family:'Space Mono',monospace;color:var(--cochinilla);font-size:14px;padding-top:6px;}
+.ingredient-row h3{font-size:24px;font-style:italic;}
+.ingredient-row p{line-height:1.7;color:#4a443a;font-size:15px;padding-top:4px;}
+
+/* DESTINOS */
+.destinos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.destino-card{background:var(--white);border-radius:2px;overflow:hidden;box-shadow:0 14px 40px rgba(33,28,22,.08);display:flex;flex-direction:column;}
+.destino-img{height:200px;background-size:cover;background-position:center;position:relative;}
+.destino-img.ocean{background:linear-gradient(160deg,#2B5D5A 0%,#3D7A73 45%,#E8C97A 100%);}
+.destino-img .stamp{
+  position:absolute;bottom:14px;left:14px;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;
+  color:var(--white);background:rgba(33,28,22,.55);padding:6px 12px;border:1px solid rgba(255,255,255,.3);
+}
+.destino-content{padding:28px;display:flex;flex-direction:column;flex:1;}
+.destino-content h3{font-size:22px;font-style:italic;margin-bottom:6px;}
+.destino-meta{font-family:'Space Mono',monospace;font-size:11px;color:#6b6354;margin-bottom:14px;letter-spacing:.5px;}
+.destino-content p{font-size:14px;line-height:1.65;color:#4a443a;margin-bottom:18px;}
+.destino-price{font-family:'Space Mono',monospace;color:var(--cochinilla);font-size:18px;font-weight:700;margin-top:auto;margin-bottom:18px;}
+.destino-price small{display:block;font-size:10px;color:#6b6354;font-weight:400;letter-spacing:.5px;}
+.destino-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.link-btn{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;padding:10px 14px;border:1px solid var(--ink);border-radius:2px;transition:.25s;}
+.link-btn:hover{background:var(--ink);color:var(--paper);}
+.link-btn.solid{background:var(--cochinilla);color:var(--white);border-color:var(--cochinilla);}
+.link-btn.solid:hover{background:var(--cochinilla-dark);}
+
+/* RUTAS / ITINERARIOS */
+.route-block{margin-bottom:100px;scroll-margin-top:100px;}
+.route-block:last-child{margin-bottom:0;}
+.route-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:30px;padding-bottom:24px;border-bottom:2px solid var(--ink);}
+.route-header h3{font-size:32px;font-style:italic;margin-bottom:8px;}
+.route-header .mono{font-size:12px;color:#6b6354;}
+.route-includes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
+.route-includes span{font-family:'Space Mono',monospace;font-size:11px;background:var(--paper-dark);padding:6px 12px;border-radius:2px;}
+.route-includes span::before{content:"— ";color:var(--cochinilla);}
+
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;}
+.day{background:var(--white);padding:34px 28px;border-radius:2px;position:relative;box-shadow:0 14px 40px rgba(33,28,22,.08);}
+.day::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--cochinilla);}
+.day .day-num{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--cochinilla);margin-bottom:14px;display:block;}
+.day h4{font-size:21px;font-style:italic;margin-bottom:16px;}
+.day li{padding:7px 0;border-top:1px dashed rgba(33,28,22,.2);font-size:13px;color:#4a443a;}
+.day li:first-child{border-top:none;}
+
+/* HOSPEDAJE — tipos */
+.tipos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:90px;}
+.tipo-card{background:var(--white);padding:30px;border-radius:2px;border-left:4px solid var(--anil);}
+.tipo-card .mono{color:var(--anil);font-size:11px;letter-spacing:1.5px;display:block;margin-bottom:10px;}
+.tipo-card h4{font-size:19px;font-style:italic;margin-bottom:10px;}
+.tipo-card p{font-size:13.5px;line-height:1.7;color:#4a443a;}
+
+.hotels-list{display:flex;flex-direction:column;gap:22px;}
+.hotel-card{display:grid;grid-template-columns:280px 1fr;background:var(--white);border-radius:2px;overflow:hidden;box-shadow:0 14px 40px rgba(33,28,22,.06);scroll-margin-top:100px;}
+.hotel-img{background-size:cover;background-position:center;min-height:230px;}
+.hotel-img.ocean{background:linear-gradient(160deg,#2B5D5A 0%,#3D7A73 45%,#E8C97A 100%);}
+.hotel-body{padding:30px 34px;}
+.hotel-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:8px;}
+.hotel-body h4{font-size:23px;font-style:italic;}
+.hotel-price{font-family:'Space Mono',monospace;color:var(--cochinilla);font-weight:700;text-align:right;font-size:16px;}
+.hotel-price small{display:block;font-size:10px;color:#6b6354;font-weight:400;margin-top:2px;}
+.hotel-loc{font-family:'Space Mono',monospace;font-size:12px;color:#6b6354;margin-bottom:16px;}
+.badge{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border:1px solid var(--ink);border-radius:20px;margin-right:6px;letter-spacing:.5px;}
+.badge.fill{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.hotel-desc{font-size:14px;line-height:1.7;color:#4a443a;margin:14px 0 18px;}
+.amenities{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.amenity{font-family:'Space Mono',monospace;font-size:11px;background:var(--paper-dark);padding:5px 10px;border-radius:2px;}
+
+/* TRANSPORTE */
+.transport-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.transport-card{background:var(--white);padding:32px;border-radius:2px;box-shadow:0 14px 40px rgba(33,28,22,.06);border-top:4px solid var(--anil);}
+.transport-card.recommended{border-top-color:var(--cochinilla);}
+.tag-rec{display:inline-block;background:var(--cochinilla);color:var(--white);font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:20px;margin-bottom:14px;letter-spacing:1px;}
+.transport-card h4{font-size:20px;font-style:italic;margin-bottom:4px;}
+.transport-card .muted{color:#6b6354;font-size:12px;margin-bottom:18px;display:block;}
+.transport-card li{padding:7px 0;border-top:1px dashed rgba(33,28,22,.2);display:flex;justify-content:space-between;font-size:13px;color:#4a443a;}
+.transport-card li:first-child{border-top:none;}
+.transport-price{font-family:'Space Mono',monospace;font-size:22px;color:var(--cochinilla);font-weight:700;margin-top:18px;}
+.transport-price small{display:block;font-size:10px;color:#6b6354;font-weight:400;}
+
+/* MAPA DE RUTA */
+.route-map{background:var(--white);border-radius:2px;padding:60px 40px;box-shadow:0 14px 40px rgba(33,28,22,.06);overflow-x:auto;}
+.route-line{display:flex;align-items:flex-start;min-width:640px;}
+.route-stop{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;}
+.route-dot{width:14px;height:14px;border-radius:50%;background:var(--cochinilla);border:3px solid var(--white);box-shadow:0 0 0 2px var(--cochinilla);margin-bottom:12px;}
+.route-stop.end .route-dot{background:var(--cempasuchil);box-shadow:0 0 0 2px var(--cempasuchil);width:18px;height:18px;}
+.route-label{font-family:'Space Mono',monospace;font-size:12px;text-align:center;letter-spacing:.5px;}
+.route-label small{display:block;opacity:.55;font-size:10px;margin-top:3px;}
+.route-connector{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);margin:0 -10px;position:relative;top:6px;}
+.route-meta{text-align:center;margin-top:34px;font-family:'Space Mono',monospace;font-size:12px;color:#6b6354;}
+
+/* REGLAS */
+.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(33,28,22,.2);border:1px solid rgba(33,28,22,.2);}
+.rule-card{background:var(--white);padding:34px;}
+.rule-card .mono{font-size:11px;color:var(--cochinilla);letter-spacing:1.5px;margin-bottom:10px;display:block;}
+.rule-card h4{font-family:'Fraunces',serif;font-style:italic;font-size:19px;margin-bottom:10px;}
+.rule-card p{font-size:14px;line-height:1.7;color:#4a443a;}
+
+/* RECIBOS */
+.receipts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+.receipt{
+  background:var(--white);
+  padding:44px 32px;
+  font-family:'Space Mono',monospace;
+  font-size:12.5px;
+  color:var(--ink);
+  box-shadow:0 20px 60px rgba(33,28,22,.12);
+  clip-path:polygon(
+    0% 1%, 6% 0%, 12% 1%, 18% 0%, 24% 1%, 30% 0%, 36% 1%, 42% 0%, 48% 1%, 54% 0%,
+    60% 1%, 66% 0%, 72% 1%, 78% 0%, 84% 1%, 90% 0%, 96% 1%, 100% 0%,
+    100% 99%, 94% 100%, 88% 99%, 82% 100%, 76% 99%, 70% 100%, 64% 99%, 58% 100%,
+    52% 99%, 46% 100%, 40% 99%, 34% 100%, 28% 99%, 22% 100%, 16% 99%, 10% 100%, 4% 99%, 0% 100%
+  );
+}
+.receipt-title{text-align:center;font-size:14px;letter-spacing:2px;margin-bottom:4px;}
+.receipt-sub{text-align:center;opacity:.6;margin-bottom:22px;font-size:10px;}
+.receipt-line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(33,28,22,.25);}
+.receipt-total{display:flex;justify-content:space-between;padding-top:16px;margin-top:6px;font-size:16px;font-weight:700;color:var(--cochinilla);}
+.receipt-note{text-align:center;margin-top:18px;font-size:9.5px;opacity:.55;letter-spacing:.5px;}
+
+/* RESERVE */
+.reserve{background:var(--ink);color:var(--white);border-radius:4px;text-align:center;padding:100px 8%;scroll-margin-top:60px;}
+.reserve .kicker{color:var(--cempasuchil);justify-content:center;display:flex;}
+.reserve h2{font-size:clamp(32px,5vw,54px);font-style:italic;margin-bottom:18px;}
+.reserve p{opacity:.7;margin-bottom:34px;max-width:480px;margin-left:auto;margin-right:auto;}
+.reserve-form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
+.reserve-form select,.reserve-form input{
+  font-family:'Space Mono',monospace;
+  font-size:13px;
+  padding:14px 16px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.06);
+  color:var(--white);
+  border-radius:2px;
+}
+.reserve-form select option{color:var(--ink);}
+.reserve-note{font-family:'Space Mono',monospace;font-size:11px;opacity:.5;}
+
+footer{
+  padding:60px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  color:#5a5346;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+[id]{scroll-margin-top:90px;}
+
+@media(max-width:900px){
+  nav{display:none;}
+  .destinos-grid{grid-template-columns:1fr;}
+  .timeline{grid-template-columns:1fr;}
+  .tipos-grid{grid-template-columns:1fr 1fr;}
+  .hotel-card{grid-template-columns:1fr;}
+  .hotel-img{height:200px;min-height:0;}
+  .transport-grid{grid-template-columns:1fr;}
+  .rules-grid{grid-template-columns:1fr;}
+  .receipts-grid{grid-template-columns:1fr;}
+  .ingredient-row{grid-template-columns:40px 1fr;}
+  .ingredient-row p{grid-column:2/3;}
+  section{padding:80px 6%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TERRA<span>·</span></div>
+  <nav>
+    <a href="#destinos">Destinos</a>
+    <a href="#hospedaje">Hospedaje</a>
+    <a href="#transporte">Transporte</a>
+    <a href="#reglas">Reglas</a>
+    <a href="#reservar">Reservar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Travel rooted in place</div>
+  <h1>Oaxaca se prueba,<br><b>no se visita.</b></h1>
+  <div class="hero-row">
+    <p>Tres rutas diseñadas desde el mercado, el comal y la mesa — con hospedaje, transporte e itinerario completo para conocer el territorio a través de lo que se cocina en él.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a class="btn" href="#destinos">Ver destinos</a>
+      <a class="btn ghost" href="#reservar">Reservar</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="kicker">Por qué Terra</div>
+  <h2 class="section-title">No vendemos destinos. Servimos contexto.</h2>
+  <p class="section-sub">Cada recorrido se arma como una receta: con ingredientes locales, tiempos precisos y gente que conoce el territorio de memoria.</p>
+  <div class="ingredients">
+    <div class="ingredient-row">
+      <div class="num">01</div>
+      <h3>Rutas con contexto</h3>
+      <p>Cada experiencia parte de la historia del lugar — su mercado, su gente, su forma de cocinar — no de una lista de atracciones.</p>
+    </div>
+    <div class="ingredient-row">
+      <div class="num">02</div>
+      <h3>Hospedaje afín</h3>
+      <p>Seleccionamos espacios que comparten la misma sensibilidad por el territorio: arquitectura local, materiales de la región.</p>
+    </div>
+    <div class="ingredient-row">
+      <div class="num">03</div>
+      <h3>Memoria, no souvenirs</h3>
+      <p>El objetivo no es la foto. Es entender de dónde viene cada sabor y volver con eso, más que con un imán de refrigerador.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINOS -->
+<section id="destinos">
+  <div class="kicker">Planeación de viajes</div>
+  <h2 class="section-title">Tres formas de recorrer Oaxaca</h2>
+  <p class="section-sub">Cada ruta incluye transporte, hospedaje, alimentos según itinerario y guía local. Elige por destino, por experiencia o por duración.</p>
+
+  <div class="destinos-grid">
+    <div class="destino-card">
+      <div class="destino-img" style="background-image:url('https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=900&q=80');">
+        <div class="stamp">CENTRO HISTÓRICO</div>
+      </div>
+      <div class="destino-content">
+        <h3>Sabores de Oaxaca</h3>
+        <div class="destino-meta">3 DÍAS · 2 NOCHES · SALIDA DESDE TOLUCA</div>
+        <p>Mercado de Benito Juárez, mole negro, mezcal artesanal y Monte Albán. La ruta clásica para conocer la capital gastronómica de México.</p>
+        <div class="destino-price">$5,490 MXN <small>POR PERSONA</small></div>
+        <div class="destino-actions">
+          <a class="link-btn solid" href="#ruta-centro">Ver itinerario</a>
+          <a class="link-btn" href="#hotel-conzatti">Ver hospedaje</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destino-card">
+      <div class="destino-img" style="background-image:url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80');">
+        <div class="stamp">SIERRA SUR</div>
+      </div>
+      <div class="destino-content">
+        <h3>Ruta del Mezcal</h3>
+        <div class="destino-meta">4 DÍAS · 3 NOCHES · SALIDA DESDE TOLUCA</div>
+        <p>Santiago Matatlán, palenques tradicionales, Teotitlán del Valle y Hierve el Agua. Para quien quiere entender el mezcal desde el agave.</p>
+        <div class="destino-price">$7,200 MXN <small>POR PERSONA</small></div>
+        <div class="destino-actions">
+          <a class="link-btn solid" href="#ruta-mezcal">Ver itinerario</a>
+          <a class="link-btn" href="#hotel-parador">Ver hospedaje</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destino-card">
+      <div class="destino-img ocean">
+        <div class="stamp">SIERRA Y COSTA</div>
+      </div>
+      <div class="destino-content">
+        <h3>Oaxaca y Costa</h3>
+        <div class="destino-meta">5 DÍAS · 4 NOCHES · SALIDA DESDE TOLUCA</div>
+        <p>Centro Histórico, mercados y Monte Albán, con traslado a las Bahías de Huatulco para cerrar frente al mar.</p>
+        <div class="destino-price">$9,850 MXN <small>POR PERSONA</small></div>
+        <div class="destino-actions">
+          <a class="link-btn solid" href="#ruta-costa">Ver itinerario</a>
+          <a class="link-btn" href="#hotel-punta-conejo">Ver hospedaje</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIOS -->
+<section id="itinerarios">
+  <div class="kicker">Itinerarios</div>
+  <h2 class="section-title">El recorrido, día por día</h2>
+  <p class="section-sub">Detalle completo de las tres rutas: qué incluyen, dónde se duerme y qué se come en cada parada.</p>
+
+  <div class="route-block" id="ruta-centro">
+    <div class="route-header">
+      <div>
+        <h3>Sabores de Oaxaca</h3>
+        <span class="mono">3 DÍAS · 2 NOCHES · DESDE $5,490 MXN POR PERSONA</span>
+      </div>
+      <a class="link-btn" href="#destinos">← Volver a destinos</a>
+    </div>
+    <div class="route-includes">
+      <span>Transporte redondo en autobús</span>
+      <span>2 noches de hospedaje</span>
+      <span>2 desayunos, 3 comidas, 2 cenas</span>
+      <span>Guía local</span>
+      <span>Seguro de viajero básico</span>
+    </div>
+    <div class="timeline">
+      <div class="day">
+        <span class="day-num">DÍA 01</span>
+        <h4>Bienvenida a Oaxaca</h4>
+        <ul>
+          <li>Llegada y registro en Hotel Casa Conzatti</li>
+          <li>Recorrido por el Centro Histórico</li>
+          <li>Visita al Mercado Benito Juárez</li>
+          <li>Cena de tlayudas</li>
+          <li>Noche libre</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 02</span>
+        <h4>Experiencia gastronómica</h4>
+        <ul>
+          <li>Desayuno tradicional</li>
+          <li>Mercado 20 de Noviembre</li>
+          <li>Degustación de chocolate y mezcal</li>
+          <li>Comida con mole negro</li>
+          <li>Visita a Monte Albán</li>
+          <li>Cena de antojitos oaxaqueños</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 03</span>
+        <h4>Últimos sabores y regreso</h4>
+        <ul>
+          <li>Desayuno tradicional</li>
+          <li>Visita a artesanías y recuerdos</li>
+          <li>Recorrido por Santo Domingo</li>
+          <li>Comida de despedida</li>
+          <li>Traslado a la terminal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-block" id="ruta-mezcal">
+    <div class="route-header">
+      <div>
+        <h3>Ruta del Mezcal</h3>
+        <span class="mono">4 DÍAS · 3 NOCHES · DESDE $7,200 MXN POR PERSONA</span>
+      </div>
+      <a class="link-btn" href="#destinos">← Volver a destinos</a>
+    </div>
+    <div class="route-includes">
+      <span>Transporte redondo en autobús</span>
+      <span>3 noches en Hacienda Parador San Agustín</span>
+      <span>3 desayunos, 4 comidas, 3 cenas</span>
+      <span>Recorrido en palenques</span>
+      <span>Guía especializado en mezcal</span>
+    </div>
+    <div class="timeline">
+      <div class="day">
+        <span class="day-num">DÍA 01</span>
+        <h4>Llegada a la Hacienda</h4>
+        <ul>
+          <li>Salida desde Toluca</li>
+          <li>Registro en Hacienda San Agustín</li>
+          <li>Cena de bienvenida con sobremesa</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 02</span>
+        <h4>Santiago Matatlán</h4>
+        <ul>
+          <li>Desayuno tradicional</li>
+          <li>Recorrido por palenques familiares</li>
+          <li>Degustación guiada de mezcales</li>
+          <li>Comida regional</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 03</span>
+        <h4>Teotitlán y Hierve el Agua</h4>
+        <ul>
+          <li>Taller de tintes naturales y telar</li>
+          <li>Visita a Hierve el Agua</li>
+          <li>Comida con vista a las cascadas petrificadas</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 04</span>
+        <h4>Despedida</h4>
+        <ul>
+          <li>Desayuno y mercado de artesanías</li>
+          <li>Compra de mezcal de exportación personal</li>
+          <li>Traslado de regreso a Toluca</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-block" id="ruta-costa">
+    <div class="route-header">
+      <div>
+        <h3>Oaxaca y Costa</h3>
+        <span class="mono">5 DÍAS · 4 NOCHES · DESDE $9,850 MXN POR PERSONA</span>
+      </div>
+      <a class="link-btn" href="#destinos">← Volver a destinos</a>
+    </div>
+    <div class="route-includes">
+      <span>Transporte redondo combinado</span>
+      <span>2 noches Centro Histórico + 2 noches Huatulco</span>
+      <span>4 desayunos, 5 comidas, 4 cenas</span>
+      <span>Traslado terrestre Oaxaca–Huatulco</span>
+      <span>Tour de bahías en lancha</span>
+    </div>
+    <div class="timeline">
+      <div class="day">
+        <span class="day-num">DÍA 01</span>
+        <h4>Llegada a Oaxaca</h4>
+        <ul>
+          <li>Registro en Hotel Casa Conzatti</li>
+          <li>Caminata por el Centro Histórico</li>
+          <li>Cena de bienvenida</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 02</span>
+        <h4>Mercado y Monte Albán</h4>
+        <ul>
+          <li>Mercado Benito Juárez</li>
+          <li>Comida con mole negro</li>
+          <li>Visita a Monte Albán</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 03</span>
+        <h4>Traslado a la Costa</h4>
+        <ul>
+          <li>Salida hacia Bahías de Huatulco</li>
+          <li>Registro en Hotel Punta Conejo</li>
+          <li>Cena frente al mar</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 04</span>
+        <h4>Bahías de Huatulco</h4>
+        <ul>
+          <li>Tour en lancha por las nueve bahías</li>
+          <li>Snorkel en arrecife</li>
+          <li>Comida de mariscos en la playa</li>
+        </ul>
+      </div>
+      <div class="day">
+        <span class="day-num">DÍA 05</span>
+        <h4>Despedida</h4>
+        <ul>
+          <li>Mañana libre en playa</li>
+          <li>Comida de cierre</li>
+          <li>Traslado a terminal / aeropuerto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPEDAJE -->
+<section id="hospedaje">
+  <div class="kicker">Servicios de hospedaje</div>
+  <h2 class="section-title">Tipos de hotel y dónde te quedas</h2>
+  <p class="section-sub">Clasificamos el hospedaje por su categoría y tipo de servicio, para que sepas exactamente qué esperar en cada ruta.</p>
+
+  <div class="tipos-grid">
+    <div class="tipo-card">
+      <span class="mono">TIPO 01</span>
+      <h4>Hotel boutique</h4>
+      <p>Pocas habitaciones, diseño cuidado y servicio personalizado. Arquitectura colonial restaurada, ubicado en el Centro Histórico.</p>
+    </div>
+    <div class="tipo-card">
+      <span class="mono">TIPO 02</span>
+      <h4>Hacienda / posada</h4>
+      <p>Propiedades rurales con historia, pensadas para estancias largas y experiencias de campo: agave, talleres y silencio.</p>
+    </div>
+    <div class="tipo-card">
+      <span class="mono">TIPO 03</span>
+      <h4>Resort todo incluido</h4>
+      <p>Alimentos, bebidas y actividades incluidas dentro de la tarifa. Ideal para el cierre de ruta frente al mar.</p>
+    </div>
+    <div class="tipo-card">
+      <span class="mono">TIPO 04</span>
+      <h4>Hostal / hospedaje económico</h4>
+      <p>Habitaciones compartidas o sencillas, servicios básicos, pensado para viajeros que priorizan presupuesto sobre amenidades.</p>
+    </div>
+  </div>
+
+  <div class="hotels-list">
+    <div class="hotel-card" id="hotel-parador">
+      <div class="hotel-img" style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=700&q=80');"></div>
+      <div class="hotel-body">
+        <div class="hotel-top">
+          <div>
+            <span class="badge fill">★★★ 3 ESTRELLAS</span>
+            <span class="badge">HACIENDA</span>
+          </div>
+          <div class="hotel-price">$1,250 MXN <small>POR NOCHE · HAB. DOBLE</small></div>
+        </div>
+        <h4>Hotel Parador San Agustín</h4>
+        <div class="hotel-loc">CENTRO HISTÓRICO DE OAXACA</div>
+        <p class="hotel-desc">Antigua hacienda restaurada con patio central y terrazas de cantera. Hospedaje base de la Ruta del Mezcal.</p>
+        <div class="amenities">
+          <span class="amenity">Wi-Fi</span>
+          <span class="amenity">Desayuno incluido</span>
+          <span class="amenity">Terraza</span>
+          <span class="amenity">Recepción 24h</span>
+        </div>
+        <a class="link-btn solid" href="#reservar">Reservar esta ruta</a>
+      </div>
+    </div>
+
+    <div class="hotel-card" id="hotel-conzatti">
+      <div class="hotel-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80');"></div>
+      <div class="hotel-body">
+        <div class="hotel-top">
+          <div>
+            <span class="badge fill">★★★★ 4 ESTRELLAS</span>
+            <span class="badge">BOUTIQUE</span>
+          </div>
+          <div class="hotel-price">$1,600 MXN <small>POR NOCHE · HAB. DOBLE</small></div>
+        </div>
+        <h4>Hotel Casa Conzatti</h4>
+        <div class="hotel-loc">CENTRO HISTÓRICO DE OAXACA</div>
+        <p class="hotel-desc">Casona porfiriana convertida en hotel boutique, a tres cuadras del Zócalo. Hospedaje base de Sabores de Oaxaca y Oaxaca y Costa.</p>
+        <div class="amenities">
+          <span class="amenity">Wi-Fi</span>
+          <span class="amenity">Alberca</span>
+          <span class="amenity">Bar de mezcal</span>
+          <span class="amenity">Estacionamiento</span>
+        </div>
+        <a class="link-btn solid" href="#reservar">Reservar esta ruta</a>
+      </div>
+    </div>
+
+    <div class="hotel-card" id="hotel-artesanal">
+      <div class="hotel-img" style="background-image:url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=700&q=80');"></div>
+      <div class="hotel-body">
+        <div class="hotel-top">
+          <div>
+            <span class="badge fill">★★★★ 4 ESTRELLAS</span>
+            <span class="badge">BOUTIQUE DE DISEÑO</span>
+          </div>
+          <div class="hotel-price">$1,400 MXN <small>POR NOCHE · HAB. DOBLE</small></div>
+        </div>
+        <h4>Hotel Artesanal</h4>
+        <div class="hotel-loc">A 10 MIN DEL CENTRO · OAXACA</div>
+        <p class="hotel-desc">Hospedaje alternativo disponible bajo solicitud, construido junto a talleres de barro negro de Santa María Atzompa.</p>
+        <div class="amenities">
+          <span class="amenity">Wi-Fi</span>
+          <span class="amenity">Spa</span>
+          <span class="amenity">Taller de barro negro</span>
+          <span class="amenity">Recepción 24h</span>
+        </div>
+        <a class="link-btn solid" href="#reservar">Reservar esta ruta</a>
+      </div>
+    </div>
+
+    <div class="hotel-card" id="hotel-punta-conejo">
+      <div class="hotel-img ocean"></div>
+      <div class="hotel-body">
+        <div class="hotel-top">
+          <div>
+            <span class="badge fill">★★★★★ 5 ESTRELLAS</span>
+            <span class="badge">TODO INCLUIDO</span>
+          </div>
+          <div class="hotel-price">$2,100 MXN <small>POR NOCHE · HAB. DOBLE</small></div>
+        </div>
+        <h4>Hotel Punta Conejo</h4>
+        <div class="hotel-loc">BAHÍAS DE HUATULCO</div>
+        <p class="hotel-desc">Resort frente al mar con alberca infinita y acceso directo a playa. Cierre de la ruta Oaxaca y Costa.</p>
+        <div class="amenities">
+          <span class="amenity">Todo incluido</span>
+          <span class="amenity">Playa privada</span>
+          <span class="amenity">Alberca infinita</span>
+          <span class="amenity">Actividades acuáticas</span>
+        </div>
+        <a class="link-btn solid" href="#reservar">Reservar esta ruta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORTE -->
+<section id="transporte">
+  <div class="kicker">Planeación de viajes</div>
+  <h2 class="section-title">Cómo llegar desde Toluca</h2>
+  <p class="section-sub">Tres formas de hacer el trayecto, según presupuesto y tiempo disponible. Precios por persona, viaje redondo.</p>
+
+  <div class="transport-grid">
+    <div class="transport-card recommended">
+      <span class="tag-rec">RECOMENDADO</span>
+      <h4>Autobús — ADO Primera Plus</h4>
+      <span class="muted">TOLUCA · CDMX (TAPO) · OAXACA</span>
+      <ul>
+        <li><span>Duración</span><span>8 – 9 hrs</span></li>
+        <li><span>Asiento</span><span>Reclinable</span></li>
+        <li><span>Incluye</span><span>Wi-Fi, USB, A/C</span></li>
+        <li><span>4 personas</span><span>$6,400 MXN</span></li>
+      </ul>
+      <div class="transport-price">$1,600 MXN <small>POR PERSONA</small></div>
+    </div>
+
+    <div class="transport-card">
+      <h4>Avión — Volaris</h4>
+      <span class="muted">TOLUCA (AICM) · OAXACA (OAX)</span>
+      <ul>
+        <li><span>Duración</span><span>3 – 5 hrs</span></li>
+        <li><span>Incluye</span><span>Equipaje de mano</span></li>
+        <li><span>4 personas</span><span>$13,000 – $15,200</span></li>
+        <li><span>Ideal para</span><span>Ruta Costa</span></li>
+      </ul>
+      <div class="transport-price">$3,200–$3,800 <small>MXN POR PERSONA</small></div>
+    </div>
+
+    <div class="transport-card">
+      <h4>Automóvil particular</h4>
+      <span class="muted">TOLUCA · PUEBLA · TEHUACÁN · OAXACA</span>
+      <ul>
+        <li><span>Distancia</span><span>~500 km</span></li>
+        <li><span>Duración</span><span>7 – 8 hrs</span></li>
+        <li><span>Gasolina</span><span>$2,800 MXN</span></li>
+        <li><span>Casetas</span><span>$2,200 MXN</span></li>
+      </ul>
+      <div class="transport-price">$5,500 MXN <small>TOTAL APROX. REDONDO</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA DE RUTA -->
+<section id="mapa-ruta">
+  <div class="kicker">Mapa de la ruta</div>
+  <h2 class="section-title">Toluca → Oaxaca de Juárez</h2>
+  <p class="section-sub">El trayecto terrestre recorre cuatro estados antes de llegar al Valle de Oaxaca.</p>
+
+  <div class="route-map">
+    <div class="route-line">
+      <div class="route-stop">
+        <div class="route-dot"></div>
+        <div class="route-label">TOLUCA<small>ORIGEN</small></div>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="route-dot"></div>
+        <div class="route-label">CDMX<small>1.5 hrs</small></div>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="route-dot"></div>
+        <div class="route-label">PUEBLA<small>+2 hrs</small></div>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop">
+        <div class="route-dot"></div>
+        <div class="route-label">TEHUACÁN<small>+2 hrs</small></div>
+      </div>
+      <div class="route-connector"></div>
+      <div class="route-stop end">
+        <div class="route-dot"></div>
+        <div class="route-label">OAXACA<small>DESTINO</small></div>
+      </div>
+    </div>
+    <div class="route-meta">DISTANCIA APROXIMADA: 500 KM · TIEMPO ESTIMADO: 7–8 HRS EN AUTOMÓVIL PARTICULAR</div>
+  </div>
+</section>
+
+<!-- REGLAS DEL HUÉSPED -->
+<section id="reglas">
+  <div class="kicker">Reglas del huésped</div>
+  <h2 class="section-title">Política de estancia</h2>
+  <p class="section-sub">Aplica a todos los hoteles de la red Terra, salvo indicación distinta en la confirmación de reserva.</p>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <span class="mono">REGISTRO</span>
+      <h4>Check-in y check-out</h4>
+      <p>Entrada a partir de las 15:00 hrs y salida antes de las 12:00 hrs. Se requiere identificación oficial vigente de todos los huéspedes mayores de edad.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">PAGOS</span>
+      <h4>Garantía y pagos</h4>
+      <p>Depósito reembolsable de $500 MXN por habitación. Se solicita el 50% para confirmar la reserva y el saldo restante al check-in.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">CANCELACIONES</span>
+      <h4>Política de cancelación</h4>
+      <p>Cancelación sin costo hasta 72 horas antes de la llegada. Después de ese plazo se retiene el primer pago como penalización.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">CONVIVENCIA</span>
+      <h4>Horarios y conducta</h4>
+      <p>Horario de silencio de 22:00 a 08:00 hrs. Prohibido fumar dentro de las habitaciones; se cuenta con áreas designadas.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">VISITANTES</span>
+      <h4>Acceso de terceros</h4>
+      <p>Toda persona ajena a la reserva debe registrarse en recepción antes de subir a la habitación.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">RESPONSABILIDAD</span>
+      <h4>Daños a instalaciones</h4>
+      <p>El huésped es responsable de cualquier daño al mobiliario o a las instalaciones ocurrido durante su estancia.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">MASCOTAS</span>
+      <h4>Política pet-friendly</h4>
+      <p>Solo se aceptan en los hoteles señalados como pet-friendly, con restricción de peso y depósito adicional.</p>
+    </div>
+    <div class="rule-card">
+      <span class="mono">MENORES</span>
+      <h4>Viajeros menores de edad</h4>
+      <p>Deben viajar acompañados de un adulto responsable, registrado como titular de la reserva.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="kicker">Inversión</div>
+  <h2 class="section-title">La cuenta, por ruta</h2>
+  <div class="receipts-grid">
+    <div class="receipt">
+      <div class="receipt-title">SABORES DE OAXACA</div>
+      <div class="receipt-sub">3 DÍAS / 2 NOCHES</div>
+      <div class="receipt-line"><span>Transporte</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Hospedaje Casa Conzatti</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Alimentos según itin.</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Guía local</span><span>incl.</span></div>
+      <div class="receipt-total"><span>TOTAL</span><span>$5,490</span></div>
+      <div class="receipt-note">POR PERSONA · MXN</div>
+    </div>
+    <div class="receipt">
+      <div class="receipt-title">RUTA DEL MEZCAL</div>
+      <div class="receipt-sub">4 DÍAS / 3 NOCHES</div>
+      <div class="receipt-line"><span>Transporte</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Hacienda San Agustín</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Recorrido en palenques</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Guía especializado</span><span>incl.</span></div>
+      <div class="receipt-total"><span>TOTAL</span><span>$7,200</span></div>
+      <div class="receipt-note">POR PERSONA · MXN</div>
+    </div>
+    <div class="receipt">
+      <div class="receipt-title">OAXACA Y COSTA</div>
+      <div class="receipt-sub">5 DÍAS / 4 NOCHES</div>
+      <div class="receipt-line"><span>Transporte combinado</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Conzatti + Punta Conejo</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Tour de bahías</span><span>incl.</span></div>
+      <div class="receipt-line"><span>Alimentos según itin.</span><span>incl.</span></div>
+      <div class="receipt-total"><span>TOTAL</span><span>$9,850</span></div>
+      <div class="receipt-note">POR PERSONA · MXN</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAR -->
+<section id="reservar">
+  <div class="reserve">
+    <div class="kicker">Reservar</div>
+    <h2>Empieza por donde se empieza:<br>la mesa.</h2>
+    <p>Cupo limitado por grupo para mantener la experiencia cercana. Selecciona tu ruta y te contactamos para confirmar fecha.</p>
+    <div class="reserve-form">
+      <select>
+        <option>Sabores de Oaxaca · $5,490 MXN</option>
+        <option>Ruta del Mezcal · $7,200 MXN</option>
+        <option>Oaxaca y Costa · $9,850 MXN</option>
+      </select>
+      <input type="text" placeholder="Tu nombre">
+      <input type="text" placeholder="WhatsApp">
+    </div>
+    <a class="btn" style="margin-top:8px;">Reservar mi lugar</a>
+    <p class="reserve-note" style="margin-top:24px;">722 123 4567 · viajes@terraoaxaca.com</p>
+  </div>
+</section>
+
+<footer>
+  <div>TERRA © 2026</div>
+  <div>Travel rooted in place</div>
+</footer>
+
+</body>
+</html>
